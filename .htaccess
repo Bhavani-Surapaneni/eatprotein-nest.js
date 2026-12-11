@@ -1,0 +1,8 @@
+# Everything under /api/ is code and configuration, except the uploaded images
+# (the database stores them as "api/writable/uploads/..."). Only those are public.
+# Requests to the API itself go through the index.php one folder up, not this folder.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^writable/uploads/ - [L]
+    RewriteRule ^ - [F]
+</IfModule>
